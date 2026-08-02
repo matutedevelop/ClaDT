@@ -1,0 +1,218 @@
+2026-08-01 18:23:37,594 - MainThread - sqlmesh.core.plan.evaluator - INFO - Evaluating plan stage CreateSnapshotRecordsStage (evaluator.py:123)
+2026-08-01 18:23:37,937 - MainThread - sqlmesh.core.plan.evaluator - INFO - Evaluating plan stage PhysicalLayerSchemaCreationStage (evaluator.py:123)
+2026-08-01 18:23:37,938 - ThreadPoolExecutor-1_0 - sqlmesh.core.snapshot.evaluator - INFO - Creating schema 'neondb.sqlmesh__silver' (evaluator.py:1468)
+2026-08-01 18:23:38,322 - ThreadPoolExecutor-1_0 - sqlmesh.core.engine_adapter.base - INFO - Executing SQL: /* SQLMESH_PLAN: 9d0ce6bc28b043e7a100a67e712626da */ CREATE SCHEMA IF NOT EXISTS "sqlmesh__silver" (base.py:2629)
+2026-08-01 18:23:38,512 - MainThread - sqlmesh.core.plan.evaluator - INFO - Evaluating plan stage BackfillStage (evaluator.py:123)
+2026-08-01 18:23:38,516 - ThreadPoolExecutor-2_0 - sqlmesh.core.snapshot.evaluator - INFO - Listing data objects in schema neondb.sqlmesh__silver (evaluator.py:1635)
+2026-08-01 18:23:38,909 - ThreadPoolExecutor-2_0 - sqlmesh.core.engine_adapter.base - INFO - Executing SQL: /* SQLMESH_PLAN: 9d0ce6bc28b043e7a100a67e712626da */ SELECT current_catalog (base.py:2629)
+2026-08-01 18:23:39,415 - ThreadPoolExecutor-3_0 - sqlmesh.core.snapshot.evaluator - INFO - Evaluating snapshot SnapshotId<"neondb"."silver"."dim_product": 1795337146> (evaluator.py:730)
+2026-08-01 18:23:39,794 - ThreadPoolExecutor-3_0 - sqlmesh.core.snapshot.evaluator - INFO - Creating table 'neondb.sqlmesh__silver.silver__dim_product__3883122619' (evaluator.py:2095)
+2026-08-01 18:23:39,795 - ThreadPoolExecutor-3_0 - sqlmesh.core.engine_adapter.base - INFO - Executing SQL: /* SQLMESH_PLAN: 9d0ce6bc28b043e7a100a67e712626da */ CREATE TABLE IF NOT EXISTS "sqlmesh__silver"."silver__dim_product__3883122619" ("pt_id" INT, "name" TEXT, "list_price" DOUBLE PRECISION, "pp_id" INT, "create_date" TIMESTAMP, "new_name" TEXT, "thickness" DOUBLE PRECISION, "length" DOUBLE PRECISION, "width" DOUBLE PRECISION, "is_edged" BOOLEAN, "is_sandblasted" BOOLEAN, "is_drilled" BOOLEAN, "is_bezeled" BOOLEAN) (base.py:2629)
+2026-08-01 18:23:39,936 - ThreadPoolExecutor-3_0 - sqlmesh.core.snapshot.evaluator - INFO - Inserting data for snapshot SnapshotId<"neondb"."silver"."dim_product": 1795337146> (evaluator.py:971)
+2026-08-01 18:23:40,071 - MainThread - sqlmesh.core.scheduler - INFO - Execution failed for node EvaluateNode(snapshot_name='"neondb"."silver"."dim_product"', interval=(1781740800000, 1784419200000), batch_index=0) (scheduler.py:618)
+Traceback (most recent call last):
+  File "/home/arroio/Dev/WRK/clarovent/DE/.devenv/state/venv/lib/python3.13/site-packages/pandas/io/sql.py", line 2664, in execute
+    cur.execute(sql, *args)
+    ~~~~~~~~~~~^^^^^^^^^^^^
+psycopg2.errors.SyntaxError: syntax error at or near "."
+LINE 9:         pt._dlt_valid_from,
+                  ^
+
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/arroio/Dev/WRK/clarovent/DE/.devenv/state/venv/lib/python3.13/site-packages/sqlmesh/core/model/definition.py", line 1953, in render
+    df_or_iter = env[self.entrypoint](
+        context=context.with_variables(variables, blueprint_variables=blueprint_variables),
+        **kwargs,
+    )
+  File "<string>", line 18, in execute
+  File "/home/arroio/Dev/WRK/clarovent/DE/.devenv/state/venv/lib/python3.13/site-packages/sqlmesh/core/context.py", line 248, in fetchdf
+    return self.engine_adapter.fetchdf(query, quote_identifiers=quote_identifiers)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/arroio/Dev/WRK/clarovent/DE/.devenv/state/venv/lib/python3.13/site-packages/sqlmesh/core/engine_adapter/base.py", line 2443, in fetchdf
+    df = self._fetch_native_df(query, quote_identifiers=quote_identifiers)
+  File "/home/arroio/Dev/WRK/clarovent/DE/.devenv/state/venv/lib/python3.13/site-packages/sqlmesh/core/engine_adapter/postgres.py", line 83, in _fetch_native_df
+    df = super()._fetch_native_df(query, quote_identifiers)
+  File "/home/arroio/Dev/WRK/clarovent/DE/.devenv/state/venv/lib/python3.13/site-packages/sqlmesh/core/engine_adapter/mixins.py", line 76, in _fetch_native_df
+    df = read_sql_query(sql, self._connection_pool.get())
+  File "/home/arroio/Dev/WRK/clarovent/DE/.devenv/state/venv/lib/python3.13/site-packages/pandas/io/sql.py", line 528, in read_sql_query
+    return pandas_sql.read_query(
+           ~~~~~~~~~~~~~~~~~~~~~^
+        sql,
+        ^^^^
+    ...<6 lines>...
+        dtype_backend=dtype_backend,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/home/arroio/Dev/WRK/clarovent/DE/.devenv/state/venv/lib/python3.13/site-packages/pandas/io/sql.py", line 2728, in read_query
+    cursor = self.execute(sql, params)
+  File "/home/arroio/Dev/WRK/clarovent/DE/.devenv/state/venv/lib/python3.13/site-packages/pandas/io/sql.py", line 2676, in execute
+    raise ex from exc
+pandas.errors.DatabaseError: Execution failed on sql '
+        SELECT 
+        pt.id AS pt_id,
+        pt.name ->> 'es_MX' AS name,
+        pt.list_price,
+        pp.id AS pp_id,
+        pt.create_date,
+        to_char(pt.create_date, 'YYMMDD')
+        pt._dlt_valid_from,
+        pt._dlt_valid_to,
+        pt._dlt_id,
+        FROM bronze.raw__product_template pt
+        JOIN bronze.raw__product_product pp ON pt.id = pp.product_tmpl_id
+        WHERE pt.create_uid = 2;
+    ': syntax error at or near "."
+LINE 9:         pt._dlt_valid_from,
+                  ^
+
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/arroio/Dev/WRK/clarovent/DE/.devenv/state/venv/lib/python3.13/site-packages/sqlmesh/utils/concurrency.py", line 69, in _process_node
+    self.fn(node)
+    ~~~~~~~^^^^^^
+  File "/home/arroio/Dev/WRK/clarovent/DE/.devenv/state/venv/lib/python3.13/site-packages/sqlmesh/core/scheduler.py", line 554, in run_node
+    audit_results = self.evaluate(
+        snapshot=snapshot,
+    ...<9 lines>...
+        selected_models=selected_models,
+    )
+  File "/home/arroio/Dev/WRK/clarovent/DE/.devenv/state/venv/lib/python3.13/site-packages/sqlmesh/core/scheduler.py", line 229, in evaluate
+    wap_id = self.snapshot_evaluator.evaluate(
+        snapshot,
+    ...<9 lines>...
+        **kwargs,
+    )
+  File "/home/arroio/Dev/WRK/clarovent/DE/.devenv/state/venv/lib/python3.13/site-packages/sqlmesh/core/snapshot/evaluator.py", line 186, in evaluate
+    result = self._evaluate_snapshot(
+        start=start,
+    ...<9 lines>...
+        **kwargs,
+    )
+  File "/home/arroio/Dev/WRK/clarovent/DE/.devenv/state/venv/lib/python3.13/site-packages/sqlmesh/core/snapshot/evaluator.py", line 840, in _evaluate_snapshot
+    self._render_and_insert_snapshot(
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        start=start,
+        ^^^^^^^^^^^^
+    ...<10 lines>...
+        batch_index=batch_index,
+        ^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/home/arroio/Dev/WRK/clarovent/DE/.devenv/state/venv/lib/python3.13/site-packages/sqlmesh/core/snapshot/evaluator.py", line 1059, in _render_and_insert_snapshot
+    for index, query_or_df in enumerate(queries_or_dfs):
+                              ~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "/home/arroio/Dev/WRK/clarovent/DE/.devenv/state/venv/lib/python3.13/site-packages/sqlmesh/core/model/definition.py", line 1964, in render
+    raise PythonModelEvalError(format_evaluated_code_exception(e, self.python_env))
+sqlmesh.utils.errors.PythonModelEvalError:   File "/home/arroio/Dev/WRK/clarovent/DE/.devenv/state/venv/lib/python3.13/site-packages/pandas/io/sql.py", line 2664, in execute
+    cur.execute(sql, *args)
+    ~~~~~~~~~~~^^^^^^^^^^^^
+
+  psycopg2.errors.SyntaxError: syntax error at or near "."
+LINE 9:         pt._dlt_valid_from,
+                  ^
+
+
+
+The above exception was the direct cause of the following exception:
+
+
+  File 'models/silver/product_template_model.py' (or imported file), line 18, in execute
+    def execute(context: ExecutionContext, start: datetime, end: datetime,
+        execution_time: datetime, **kwargs: t.Any):
+        sql_query = """
+            SELECT 
+            pt.id AS pt_id,
+            pt.name ->> 'es_MX' AS name,
+            pt.list_price,
+            pp.id AS pp_id,
+            pt.create_date,
+            to_char(pt.create_date, 'YYMMDD')
+            pt._dlt_valid_from,
+            pt._dlt_valid_to,
+            pt._dlt_id,
+            FROM bronze.raw__product_template pt
+            JOIN bronze.raw__product_product pp ON pt.id = pp.product_tmpl_id
+            WHERE pt.create_uid = 2;
+        """
+        df = context.fetchdf(sql_query)
+    File "/home/arroio/Dev/WRK/clarovent/DE/.devenv/state/venv/lib/python3.13/site-packages/sqlmesh/core/context.py", line 248, in fetchdf
+    return self.engine_adapter.fetchdf(query, quote_identifiers=quote_identifiers)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+    File "/home/arroio/Dev/WRK/clarovent/DE/.devenv/state/venv/lib/python3.13/site-packages/sqlmesh/core/engine_adapter/base.py", line 2443, in fetchdf
+    df = self._fetch_native_df(query, quote_identifiers=quote_identifiers)
+
+    File "/home/arroio/Dev/WRK/clarovent/DE/.devenv/state/venv/lib/python3.13/site-packages/sqlmesh/core/engine_adapter/postgres.py", line 83, in _fetch_native_df
+    df = super()._fetch_native_df(query, quote_identifiers)
+
+    File "/home/arroio/Dev/WRK/clarovent/DE/.devenv/state/venv/lib/python3.13/site-packages/sqlmesh/core/engine_adapter/mixins.py", line 76, in _fetch_native_df
+    df = read_sql_query(sql, self._connection_pool.get())
+
+    File "/home/arroio/Dev/WRK/clarovent/DE/.devenv/state/venv/lib/python3.13/site-packages/pandas/io/sql.py", line 528, in read_sql_query
+    return pandas_sql.read_query(
+           ~~~~~~~~~~~~~~~~~~~~~^
+        sql,
+        ^^^^
+    ...<6 lines>...
+        dtype_backend=dtype_backend,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+
+    File "/home/arroio/Dev/WRK/clarovent/DE/.devenv/state/venv/lib/python3.13/site-packages/pandas/io/sql.py", line 2728, in read_query
+    cursor = self.execute(sql, params)
+
+    File "/home/arroio/Dev/WRK/clarovent/DE/.devenv/state/venv/lib/python3.13/site-packages/pandas/io/sql.py", line 2676, in execute
+    raise ex from exc
+
+      pandas.errors.DatabaseError: Execution failed on sql '
+        SELECT 
+        pt.id AS pt_id,
+        pt.name ->> 'es_MX' AS name,
+        pt.list_price,
+        pp.id AS pp_id,
+        pt.create_date,
+        to_char(pt.create_date, 'YYMMDD')
+        pt._dlt_valid_from,
+        pt._dlt_valid_to,
+        pt._dlt_id,
+        FROM bronze.raw__product_template pt
+        JOIN bronze.raw__product_product pp ON pt.id = pp.product_tmpl_id
+        WHERE pt.create_uid = 2;
+    ': syntax error at or near "."
+LINE 9:         pt._dlt_valid_from,
+                  ^
+
+
+
+The above exception was the direct cause of the following exception:
+
+sqlmesh.utils.concurrency.NodeExecutionFailedError: Execution failed for node EvaluateNode(snapshot_name='"neondb"."silver"."dim_product"', interval=(1781740800000, 1784419200000), batch_index=0)
+2026-08-01 18:23:40,083 - MainThread - sqlmesh.core.context - INFO - Plan application failed. (context.py:1816)
+Traceback (most recent call last):
+  File "/home/arroio/Dev/WRK/clarovent/DE/.devenv/state/venv/lib/python3.13/site-packages/sqlmesh/core/context.py", line 1808, in apply
+    self._apply(plan, circuit_breaker)
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/arroio/Dev/WRK/clarovent/DE/.devenv/state/venv/lib/python3.13/site-packages/sqlmesh/core/context.py", line 2602, in _apply
+    self._scheduler.create_plan_evaluator(self).evaluate(
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        plan.to_evaluatable(), circuit_breaker=circuit_breaker
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/home/arroio/Dev/WRK/clarovent/DE/.devenv/state/venv/lib/python3.13/site-packages/sqlmesh/core/plan/evaluator.py", line 105, in evaluate
+    self._evaluate_stages(plan_stages, plan)
+    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "/home/arroio/Dev/WRK/clarovent/DE/.devenv/state/venv/lib/python3.13/site-packages/sqlmesh/core/plan/evaluator.py", line 125, in _evaluate_stages
+    handler(stage, plan)
+    ~~~~~~~^^^^^^^^^^^^^
+  File "/home/arroio/Dev/WRK/clarovent/DE/.devenv/state/venv/lib/python3.13/site-packages/sqlmesh/core/plan/evaluator.py", line 264, in visit_backfill_stage
+    raise PlanError("Plan application failed.")
+sqlmesh.utils.errors.PlanError: Plan application failed.
+2026-08-01 18:23:40,085 - MainThread - root - INFO - Shutting down the event dispatcher (dispatcher.py:159)

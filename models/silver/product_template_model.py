@@ -35,7 +35,16 @@ def execute(
 ) -> pd.DataFrame:
 
     sql_query = """
-        SELECT pt.id AS pt_id, pt.name ->> 'es_MX' AS name, pt.list_price, pp.id AS pp_id, pt.create_date, to_char(pt.create_date, 'YYMMDD')
+        SELECT 
+        pt.id AS pt_id,
+        pt.name ->> 'es_MX' AS name,
+        pt.list_price,
+        pp.id AS pp_id,
+        pt.create_date,
+        to_char(pt.create_date, 'YYMMDD'),
+        pt._dlt_valid_from,
+        pt._dlt_valid_to,
+        pt._dlt_id
         FROM bronze.raw__product_template pt
         JOIN bronze.raw__product_product pp ON pt.id = pp.product_tmpl_id
         WHERE pt.create_uid = 2;
@@ -46,7 +55,6 @@ def execute(
     processed_df = pd.concat([df, parsed_names_df], axis=1)
 
     return processed_df
-
 
 
 # === === === === === === ===
@@ -93,7 +101,7 @@ def parse_name(txt: str) -> dict:
         # get dimension values without throwing an error
         # also we want lenght >= width
         thickness = float(numbers_match[0])
-        length, width = sorted( float(num) for num in numbers_match[1:3])
+        length, width = sorted(float(num) for num in numbers_match[1:3])
 
         return {
             "thickness": thickness,
