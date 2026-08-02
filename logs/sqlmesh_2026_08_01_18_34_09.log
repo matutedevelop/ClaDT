@@ -1,0 +1,139 @@
+2026-08-01 18:34:17,886 - MainThread - sqlmesh.core.plan.evaluator - INFO - Evaluating plan stage CreateSnapshotRecordsStage (evaluator.py:123)
+2026-08-01 18:34:18,200 - MainThread - sqlmesh.core.plan.evaluator - INFO - Evaluating plan stage PhysicalLayerSchemaCreationStage (evaluator.py:123)
+2026-08-01 18:34:18,202 - ThreadPoolExecutor-1_0 - sqlmesh.core.snapshot.evaluator - INFO - Creating schema 'neondb.sqlmesh__silver' (evaluator.py:1468)
+2026-08-01 18:34:18,583 - ThreadPoolExecutor-1_0 - sqlmesh.core.engine_adapter.base - INFO - Executing SQL: /* SQLMESH_PLAN: 0470889f7d7a4579ba945875ebb5830a */ CREATE SCHEMA IF NOT EXISTS "sqlmesh__silver" (base.py:2629)
+2026-08-01 18:34:18,760 - MainThread - sqlmesh.core.plan.evaluator - INFO - Evaluating plan stage BackfillStage (evaluator.py:123)
+2026-08-01 18:34:18,763 - ThreadPoolExecutor-2_0 - sqlmesh.core.snapshot.evaluator - INFO - Listing data objects in schema neondb.sqlmesh__silver (evaluator.py:1635)
+2026-08-01 18:34:19,159 - ThreadPoolExecutor-2_0 - sqlmesh.core.engine_adapter.base - INFO - Executing SQL: /* SQLMESH_PLAN: 0470889f7d7a4579ba945875ebb5830a */ SELECT current_catalog (base.py:2629)
+2026-08-01 18:34:19,648 - ThreadPoolExecutor-3_0 - sqlmesh.core.snapshot.evaluator - INFO - Evaluating snapshot SnapshotId<"neondb"."silver"."dim_product": 731182121> (evaluator.py:730)
+2026-08-01 18:34:20,034 - ThreadPoolExecutor-3_0 - sqlmesh.core.snapshot.evaluator - INFO - Creating table 'neondb.sqlmesh__silver.silver__dim_product__1011487593' (evaluator.py:2095)
+2026-08-01 18:34:20,036 - ThreadPoolExecutor-3_0 - sqlmesh.core.engine_adapter.base - INFO - Executing SQL: /* SQLMESH_PLAN: 0470889f7d7a4579ba945875ebb5830a */ CREATE TABLE IF NOT EXISTS "sqlmesh__silver"."silver__dim_product__1011487593" ("pt_id" INT, "pp_id" INT, "_dlt_id" TIMESTAMP, "name" TEXT, "new_name" TEXT, "thickness" DOUBLE PRECISION, "length" DOUBLE PRECISION, "width" DOUBLE PRECISION, "is_edged" BOOLEAN, "is_sandblasted" BOOLEAN, "is_drilled" BOOLEAN, "is_bezeled" BOOLEAN, "list_price" DOUBLE PRECISION, "create_date" TIMESTAMP, "_dlt_valid_from" TIMESTAMP, "_dlt_valid_to" TIMESTAMP) (base.py:2629)
+2026-08-01 18:34:20,161 - ThreadPoolExecutor-3_0 - sqlmesh.core.snapshot.evaluator - INFO - Inserting data for snapshot SnapshotId<"neondb"."silver"."dim_product": 731182121> (evaluator.py:971)
+2026-08-01 18:34:20,582 - ThreadPoolExecutor-3_0 - sqlmesh.core.snapshot.evaluator - INFO - Inserting batch (2026-06-18 00:00:00, 2026-07-19 00:00:00) into neondb.sqlmesh__silver.silver__dim_product__1011487593' (evaluator.py:1003)
+2026-08-01 18:34:20,583 - ThreadPoolExecutor-3_0 - sqlmesh.core.engine_adapter.base - INFO - Executing SQL: /* SQLMESH_PLAN: 0470889f7d7a4579ba945875ebb5830a */ SELECT current_catalog (base.py:2629)
+2026-08-01 18:34:20,902 - ThreadPoolExecutor-3_0 - sqlmesh.core.engine_adapter.base - INFO - Executing SQL: /* SQLMESH_PLAN: 0470889f7d7a4579ba945875ebb5830a */ DELETE FROM "sqlmesh__silver"."silver__dim_product__1011487593" WHERE TRUE (base.py:2629)
+2026-08-01 18:34:21,079 - ThreadPoolExecutor-3_0 - sqlmesh.core.engine_adapter.base - INFO - Executing SQL: INSERT INTO "sqlmesh__silver"."silver__dim_product__1011487593" ("pt_id", "pp_id", "_dlt_id", "name", "new_name", "thickness", "length", "width", "is_edged", "is_sandblasted", "is_drilled", "is_bezeled", "list_price", "create_date", "_dlt_valid_from", "_dlt_valid_to") SELECT CAST("pt_id" AS INT) AS "pt_id", CAST("pp_id" AS INT) AS "pp_id", CAST("_dlt_id" AS TIMESTAMP) AS "_dlt_id", CAST("name" AS TEXT) AS "name", CAST("new_name" AS TEXT) AS "new_name", CAST("thickness" AS DOUBLE PRECISION) AS "thickness", CAST("length" AS DOUBLE PRECISION) AS "length", CAST("width" AS DOUBLE PRECISION) AS "width", CAST("is_edged" AS BOOLEAN) AS "is_edged", CAST("is_sandblasted" AS BOOLEAN) AS "is_sandblasted", CAST("is_drilled" AS BOOLEAN) AS "is_drilled", CAST("is_bezeled" AS BOOLEAN) AS "is_bezeled", CAST("list_price" AS DOUBLE PRECISION) AS "list_price", CAST("create_date" AS TIMESTAMP) AS "create_date", CAST("_dlt_valid_from" AS TIMESTAMP) AS "_dlt_valid_from", CAST("_dlt_valid_to" AS TIMESTAMP) AS "_dlt_valid_to" FROM (VALUES "<REDACTED VALUES>") AS "t"("pt_id", "pp_id", "_dlt_id", "name", "new_name", "thickness", "length", "width", "is_edged", "is_sandblasted", "is_drilled", "is_bezeled", "list_price", "create_date", "_dlt_valid_from", "_dlt_valid_to") (base.py:2629)
+2026-08-01 18:34:21,387 - MainThread - sqlmesh.core.scheduler - INFO - Execution failed for node EvaluateNode(snapshot_name='"neondb"."silver"."dim_product"', interval=(1781740800000, 1784419200000), batch_index=0) (scheduler.py:618)
+Traceback (most recent call last):
+  File "/home/arroio/Dev/WRK/clarovent/DE/.devenv/state/venv/lib/python3.13/site-packages/sqlmesh/utils/concurrency.py", line 69, in _process_node
+    self.fn(node)
+    ~~~~~~~^^^^^^
+  File "/home/arroio/Dev/WRK/clarovent/DE/.devenv/state/venv/lib/python3.13/site-packages/sqlmesh/core/scheduler.py", line 554, in run_node
+    audit_results = self.evaluate(
+        snapshot=snapshot,
+    ...<9 lines>...
+        selected_models=selected_models,
+    )
+  File "/home/arroio/Dev/WRK/clarovent/DE/.devenv/state/venv/lib/python3.13/site-packages/sqlmesh/core/scheduler.py", line 229, in evaluate
+    wap_id = self.snapshot_evaluator.evaluate(
+        snapshot,
+    ...<9 lines>...
+        **kwargs,
+    )
+  File "/home/arroio/Dev/WRK/clarovent/DE/.devenv/state/venv/lib/python3.13/site-packages/sqlmesh/core/snapshot/evaluator.py", line 186, in evaluate
+    result = self._evaluate_snapshot(
+        start=start,
+    ...<9 lines>...
+        **kwargs,
+    )
+  File "/home/arroio/Dev/WRK/clarovent/DE/.devenv/state/venv/lib/python3.13/site-packages/sqlmesh/core/snapshot/evaluator.py", line 840, in _evaluate_snapshot
+    self._render_and_insert_snapshot(
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        start=start,
+        ^^^^^^^^^^^^
+    ...<10 lines>...
+        batch_index=batch_index,
+        ^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/home/arroio/Dev/WRK/clarovent/DE/.devenv/state/venv/lib/python3.13/site-packages/sqlmesh/core/snapshot/evaluator.py", line 1060, in _render_and_insert_snapshot
+    apply(query_or_df, index)
+    ~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "/home/arroio/Dev/WRK/clarovent/DE/.devenv/state/venv/lib/python3.13/site-packages/sqlmesh/core/snapshot/evaluator.py", line 1009, in apply
+    evaluation_strategy.insert(
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        table_name=target_table_name,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<12 lines>...
+        is_snapshot_deployable=is_snapshot_deployable,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/home/arroio/Dev/WRK/clarovent/DE/.devenv/state/venv/lib/python3.13/site-packages/sqlmesh/core/snapshot/evaluator.py", line 2480, in insert
+    self._replace_query_for_model(model, table_name, query_or_df, render_kwargs, **kwargs)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/arroio/Dev/WRK/clarovent/DE/.devenv/state/venv/lib/python3.13/site-packages/sqlmesh/core/snapshot/evaluator.py", line 2211, in _replace_query_for_model
+    self.adapter.replace_query(
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        name,
+        ^^^^^
+    ...<10 lines>...
+        source_columns=source_columns,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/home/arroio/Dev/WRK/clarovent/DE/.devenv/state/venv/lib/python3.13/site-packages/sqlmesh/core/engine_adapter/shared.py", line 350, in internal_wrapper
+    return func(*list_args, **kwargs)
+  File "/home/arroio/Dev/WRK/clarovent/DE/.devenv/state/venv/lib/python3.13/site-packages/sqlmesh/core/engine_adapter/base.py", line 561, in replace_query
+    return self._insert_overwrite_by_condition(
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        target_table,
+        ^^^^^^^^^^^^^
+    ...<2 lines>...
+        **kwargs,
+        ^^^^^^^^^
+    )
+    ^
+  File "/home/arroio/Dev/WRK/clarovent/DE/.devenv/state/venv/lib/python3.13/site-packages/sqlmesh/core/engine_adapter/base.py", line 1675, in _insert_overwrite_by_condition
+    self._insert_append_query(
+    ~~~~~~~~~~~~~~~~~~~~~~~~~^
+        table_name,
+        ^^^^^^^^^^^
+    ...<2 lines>...
+        order_projections=False,
+        ^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/home/arroio/Dev/WRK/clarovent/DE/.devenv/state/venv/lib/python3.13/site-packages/sqlmesh/core/engine_adapter/base.py", line 1551, in _insert_append_query
+    self.execute(
+    ~~~~~~~~~~~~^
+        exp.insert(query, table_name, columns=list(target_columns_to_types)),
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        track_rows_processed=track_rows_processed,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/home/arroio/Dev/WRK/clarovent/DE/.devenv/state/venv/lib/python3.13/site-packages/sqlmesh/core/engine_adapter/base.py", line 2606, in execute
+    self._execute(sql, track_rows_processed, **kwargs)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/arroio/Dev/WRK/clarovent/DE/.devenv/state/venv/lib/python3.13/site-packages/sqlmesh/core/engine_adapter/base.py", line 2638, in _execute
+    self.cursor.execute(sql, **kwargs)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+psycopg2.errors.InvalidDatetimeFormat: invalid input syntax for type timestamp: "Lrxbe8gQz/6imQ"
+
+
+The above exception was the direct cause of the following exception:
+
+sqlmesh.utils.concurrency.NodeExecutionFailedError: Execution failed for node EvaluateNode(snapshot_name='"neondb"."silver"."dim_product"', interval=(1781740800000, 1784419200000), batch_index=0)
+2026-08-01 18:34:21,394 - MainThread - sqlmesh.core.context - INFO - Plan application failed. (context.py:1816)
+Traceback (most recent call last):
+  File "/home/arroio/Dev/WRK/clarovent/DE/.devenv/state/venv/lib/python3.13/site-packages/sqlmesh/core/context.py", line 1808, in apply
+    self._apply(plan, circuit_breaker)
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/arroio/Dev/WRK/clarovent/DE/.devenv/state/venv/lib/python3.13/site-packages/sqlmesh/core/context.py", line 2602, in _apply
+    self._scheduler.create_plan_evaluator(self).evaluate(
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        plan.to_evaluatable(), circuit_breaker=circuit_breaker
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/home/arroio/Dev/WRK/clarovent/DE/.devenv/state/venv/lib/python3.13/site-packages/sqlmesh/core/plan/evaluator.py", line 105, in evaluate
+    self._evaluate_stages(plan_stages, plan)
+    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "/home/arroio/Dev/WRK/clarovent/DE/.devenv/state/venv/lib/python3.13/site-packages/sqlmesh/core/plan/evaluator.py", line 125, in _evaluate_stages
+    handler(stage, plan)
+    ~~~~~~~^^^^^^^^^^^^^
+  File "/home/arroio/Dev/WRK/clarovent/DE/.devenv/state/venv/lib/python3.13/site-packages/sqlmesh/core/plan/evaluator.py", line 264, in visit_backfill_stage
+    raise PlanError("Plan application failed.")
+sqlmesh.utils.errors.PlanError: Plan application failed.
+2026-08-01 18:34:21,396 - MainThread - root - INFO - Shutting down the event dispatcher (dispatcher.py:159)

@@ -10,10 +10,9 @@ import re
     "silver.dim_product",
     columns={
         "pt_id": "int",
-        "name": "text",
-        "list_price": "float",
         "pp_id": "int",
-        "create_date": "timestamp",
+        "_dlt_id": "text",
+        "name": "text",
         "new_name": "text",
         "thickness": "float",
         "length": "float",
@@ -22,6 +21,10 @@ import re
         "is_sandblasted": "boolean",
         "is_drilled": "boolean",
         "is_bezeled": "boolean",
+        "list_price": "float",
+        "create_date": "timestamp",
+        "_dlt_valid_from": "timestamp",
+        "_dlt_valid_to": "timestamp",
     },
     kind=dict(name=ModelKindName.FULL),
     cron="@weekly",
@@ -53,6 +56,15 @@ def execute(
     df = context.fetchdf(sql_query)
     parsed_names_df = parse_product_names(df["name"])
     processed_df = pd.concat([df, parsed_names_df], axis=1)
+
+    # finally sustitute pandas' NaT for None to avoid casting issues
+
+    datetime_cols = [
+        "create_date",
+        "_dlt_valid_from",
+        "_dlt_valid_to",
+    ]
+    processed_df[datetime_cols] = processed_df[datetime_cols].replace({pd.NaT: None})
 
     return processed_df
 
