@@ -15,7 +15,7 @@ MODEL(
 
 SELECT sol.id AS id, pt.id AS product_id, rp.id AS customer_id  ,so.payment_term_id, sol.state, ,sol.invoice_status, sol.product_uom_qty,
        (sol.qty_invoiced + sol.qty_delivered + sol.qty_to_invoice) AS qty, so.name,
-        sol.price_unit, sol.price_total, sol.price_subtotal, sol.create_date, to_char(sol.create_date,'YYMMDD') AS date_id,
+        sol.price_unit, sol.price_total, sol.price_subtotal, sol.create_date, so.date_order ,to_char(sol.create_date,'YYMMDD') AS created_date_id, ,to_char(so.date_order,'YYMMDD') AS order_date_id,
        
         FROM bronze.raw__sale_order_line sol
         JOIN bronze.raw__sale_order so ON sol.order_id = so.id

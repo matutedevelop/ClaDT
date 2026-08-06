@@ -1,0 +1,8 @@
+2026-08-05 22:42:39,564 - MainThread - sqlmesh.core.state_sync.common - INFO - Cleaned up 0 expired snapshots (janitor.py:194)
+2026-08-05 22:42:39,800 - MainThread - sqlmesh.core.state_sync.db.interval - INFO - Compacting 9 intervals for 5 snapshots (interval.py:130)
+2026-08-05 22:42:39,800 - MainThread - sqlmesh.core.state_sync.db.interval - INFO - Pushing intervals for snapshot SnapshotId<"neondb"."silver"."dim_customer": 2726786747> (interval.py:215)
+2026-08-05 22:42:39,801 - MainThread - sqlmesh.core.state_sync.db.interval - INFO - Pushing intervals for snapshot SnapshotId<"neondb"."silver"."dim_paayment_term": 3927595028> (interval.py:215)
+2026-08-05 22:42:39,801 - MainThread - sqlmesh.core.state_sync.db.interval - INFO - Pushing intervals for snapshot SnapshotId<"neondb"."silver"."dim_product": 3137672364> (interval.py:215)
+2026-08-05 22:42:39,801 - MainThread - sqlmesh.core.state_sync.db.interval - INFO - Pushing intervals for snapshot SnapshotId<"neondb"."silver"."fact_sale_order_line": 952377425> (interval.py:215)
+2026-08-05 22:42:39,801 - MainThread - sqlmesh.core.state_sync.db.interval - INFO - Pushing intervals for snapshot SnapshotId<"neondb"."silver"."fact_sale_order_line": 2433357690> (interval.py:215)
+2026-08-05 22:42:42,161 - MainThread - root - INFO - Shutting down the event dispatcher (dispatcher.py:159)
